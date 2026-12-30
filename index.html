@@ -1,0 +1,2831 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SantaInc_HR_Portal_v2.95.exe</title>
+  <style>
+    /* ==========================================================================
+       WINDOWS 95 RETRO DESIGN SYSTEM
+       Strict 0px border-radius, crisp 1px/2px pixel bevels, zero soft shadows.
+       ========================================================================== */
+    :root {
+      --win-desktop: #008080;
+      --win-gray: #C0C0C0;
+      --win-light: #FFFFFF;
+      --win-highlight: #DFDFDF;
+      --win-shadow: #808080;
+      --win-dark: #000000;
+      --win-navy: #000080;
+      --win-navy-text: #FFFFFF;
+      --win-inactive: #808080;
+      --win-inactive-text: #C0C0C0;
+      --win-field: #FFFFFF;
+      --win-font: 'MS Sans Serif', 'Tahoma', 'Courier New', monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 0 !important;
+      -webkit-font-smoothing: none;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--win-desktop);
+      font-family: var(--win-font);
+      font-size: 12px;
+      color: var(--win-dark);
+      user-select: none;
+    }
+
+    /* Classic Win95 Bevels */
+    .bevel-out {
+      background-color: var(--win-gray);
+      border-top: 2px solid var(--win-light);
+      border-left: 2px solid var(--win-light);
+      border-right: 2px solid var(--win-dark);
+      border-bottom: 2px solid var(--win-dark);
+      box-shadow: inset 1px 1px 0 var(--win-highlight), inset -1px -1px 0 var(--win-shadow);
+    }
+
+    .bevel-in {
+      background-color: var(--win-field);
+      border-top: 2px solid var(--win-shadow);
+      border-left: 2px solid var(--win-shadow);
+      border-right: 2px solid var(--win-light);
+      border-bottom: 2px solid var(--win-light);
+      box-shadow: inset 1px 1px 0 var(--win-dark), inset -1px -1px 0 var(--win-highlight);
+    }
+
+    .bevel-panel {
+      background-color: var(--win-gray);
+      border-top: 1px solid var(--win-shadow);
+      border-left: 1px solid var(--win-shadow);
+      border-right: 1px solid var(--win-light);
+      border-bottom: 1px solid var(--win-light);
+    }
+
+    /* Classic Win95 Buttons */
+    .win-btn {
+      font-family: var(--win-font);
+      font-size: 11px;
+      color: var(--win-dark);
+      background-color: var(--win-gray);
+      border-top: 2px solid var(--win-light);
+      border-left: 2px solid var(--win-light);
+      border-right: 2px solid var(--win-dark);
+      border-bottom: 2px solid var(--win-dark);
+      box-shadow: inset 1px 1px 0 var(--win-highlight), inset -1px -1px 0 var(--win-shadow);
+      padding: 4px 12px;
+      cursor: pointer;
+      min-width: 74px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      outline: none;
+    }
+
+    .win-btn:active:not(:disabled),
+    .win-btn.pressed {
+      border-top: 2px solid var(--win-dark);
+      border-left: 2px solid var(--win-dark);
+      border-right: 2px solid var(--win-light);
+      border-bottom: 2px solid var(--win-light);
+      box-shadow: inset 1px 1px 0 var(--win-shadow);
+      padding: 5px 11px 3px 13px;
+    }
+
+    .win-btn:focus-visible:not(:disabled) {
+      outline: 1px dotted var(--win-dark);
+      outline-offset: -4px;
+    }
+
+    .win-btn:disabled {
+      color: var(--win-shadow);
+      text-shadow: 1px 1px 0 var(--win-light);
+      cursor: not-allowed;
+    }
+
+    .win-btn.primary {
+      box-shadow: inset 1px 1px 0 var(--win-highlight), inset -1px -1px 0 var(--win-shadow), 0 0 0 1px var(--win-dark);
+    }
+
+    /* ==========================================================================
+       DESKTOP & ICONS
+       ========================================================================== */
+    #desktop {
+      position: relative;
+      width: 100%;
+      height: calc(100% - 30px);
+      overflow: hidden;
+      padding: 12px;
+    }
+
+    #desktop-icons {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      flex-wrap: wrap;
+      align-content: flex-start;
+      gap: 14px;
+      height: 100%;
+      width: fit-content;
+    }
+
+    #desktop-wallpaper {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.92;
+    }
+
+    .wallpaper-frame {
+      background-color: #C0C0C0;
+      border-top: 2px solid #FFFFFF;
+      border-left: 2px solid #FFFFFF;
+      border-right: 2px solid #000000;
+      border-bottom: 2px solid #000000;
+      box-shadow: inset 1px 1px 0 #DFDFDF, inset -1px -1px 0 #808080;
+      padding: 10px;
+      text-align: center;
+    }
+
+    .wallpaper-caption {
+      margin-top: 8px;
+      font-size: 11px;
+      color: #000000;
+      font-family: 'Courier New', monospace;
+    }
+
+    .desktop-icon {
+      width: 86px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 4px 3px;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+
+    .desktop-icon .icon-graphic {
+      width: 34px;
+      height: 34px;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .desktop-icon .icon-label {
+      color: var(--win-light);
+      font-size: 11px;
+      line-height: 1.25;
+      padding: 1px 3px;
+      word-break: break-word;
+      text-shadow: 1px 1px 0 var(--win-dark);
+    }
+
+    .desktop-icon.selected .icon-label {
+      background-color: var(--win-navy);
+      color: var(--win-light);
+      outline: 1px dotted #FFFF00;
+      text-shadow: none;
+    }
+
+    .desktop-icon.selected .icon-graphic {
+      filter: drop-shadow(0 0 0 var(--win-navy));
+    }
+
+    /* ==========================================================================
+       WINDOWS
+       ========================================================================== */
+    .win-window {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      min-width: 260px;
+      background-color: var(--win-gray);
+      border-top: 2px solid var(--win-light);
+      border-left: 2px solid var(--win-light);
+      border-right: 2px solid var(--win-dark);
+      border-bottom: 2px solid var(--win-dark);
+      box-shadow: inset 1px 1px 0 var(--win-highlight), inset -1px -1px 0 var(--win-shadow);
+      padding: 2px;
+    }
+
+    .win-window.minimized {
+      display: none !important;
+    }
+
+    .title-bar {
+      height: 20px;
+      background-color: var(--win-navy);
+      color: var(--win-navy-text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 3px 2px 4px;
+      cursor: move;
+      font-weight: bold;
+      font-size: 11px;
+      letter-spacing: 0.2px;
+    }
+
+    .win-window.inactive .title-bar {
+      background-color: var(--win-inactive);
+      color: var(--win-inactive-text);
+    }
+
+    .title-bar-left {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .title-bar-controls {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+
+    .title-btn {
+      width: 16px;
+      height: 14px;
+      padding: 0;
+      min-width: 16px;
+      font-size: 10px;
+      font-weight: bold;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--win-gray);
+      color: var(--win-dark);
+      border-top: 1px solid var(--win-light);
+      border-left: 1px solid var(--win-light);
+      border-right: 1px solid var(--win-dark);
+      border-bottom: 1px solid var(--win-dark);
+      box-shadow: inset 1px 1px 0 var(--win-highlight), inset -1px -1px 0 var(--win-shadow);
+      cursor: pointer;
+    }
+
+    .title-btn:active {
+      border-top: 1px solid var(--win-dark);
+      border-left: 1px solid var(--win-dark);
+      border-right: 1px solid var(--win-light);
+      border-bottom: 1px solid var(--win-light);
+      box-shadow: inset 1px 1px 0 var(--win-shadow);
+    }
+
+    .win-body {
+      padding: 10px;
+      font-size: 12px;
+      flex: 1;
+      position: relative;
+    }
+
+    .win-statusbar {
+      margin-top: 4px;
+      display: flex;
+      gap: 2px;
+      font-size: 11px;
+    }
+
+    .win-statusbar-cell {
+      padding: 2px 6px;
+      border-top: 1px solid var(--win-shadow);
+      border-left: 1px solid var(--win-shadow);
+      border-right: 1px solid var(--win-light);
+      border-bottom: 1px solid var(--win-light);
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* ==========================================================================
+       TASKBAR & START MENU
+       ========================================================================== */
+    #taskbar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 30px;
+      background-color: var(--win-gray);
+      border-top: 2px solid var(--win-light);
+      display: flex;
+      align-items: center;
+      padding: 2px 4px;
+      gap: 4px;
+      z-index: 9000;
+    }
+
+    #start-btn {
+      min-width: 62px;
+      height: 22px;
+      font-weight: bold;
+      font-size: 11px;
+      padding: 2px 6px;
+    }
+
+    .taskbar-divider {
+      width: 2px;
+      height: 22px;
+      border-left: 1px solid var(--win-shadow);
+      border-right: 1px solid var(--win-light);
+      margin: 0 2px;
+    }
+
+    #taskbar-windows {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    .taskbar-tab {
+      height: 22px;
+      min-width: 110px;
+      max-width: 170px;
+      justify-content: flex-start;
+      padding: 2px 6px;
+      font-size: 11px;
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+
+    .taskbar-tab.active {
+      font-weight: bold;
+      background-color: #D4D0C8;
+      border-top: 2px solid var(--win-dark);
+      border-left: 2px solid var(--win-dark);
+      border-right: 2px solid var(--win-light);
+      border-bottom: 2px solid var(--win-light);
+      box-shadow: inset 1px 1px 0 var(--win-shadow);
+    }
+
+    #system-tray {
+      height: 22px;
+      padding: 2px 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 11px;
+      background-color: var(--win-gray);
+      border-top: 1px solid var(--win-shadow);
+      border-left: 1px solid var(--win-shadow);
+      border-right: 1px solid var(--win-light);
+      border-bottom: 1px solid var(--win-light);
+      flex-shrink: 0;
+    }
+
+    #mute-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 16px;
+      height: 16px;
+    }
+
+    #start-menu {
+      position: fixed;
+      bottom: 30px;
+      left: 2px;
+      width: 210px;
+      z-index: 9500;
+      display: none;
+      flex-direction: row;
+      padding: 2px;
+    }
+
+    #start-menu.open {
+      display: flex;
+    }
+
+    .start-sidebar {
+      width: 24px;
+      background: linear-gradient(to top, #000080, #0052A5);
+      color: var(--win-light);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-bottom: 6px;
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      font-weight: bold;
+      font-size: 13px;
+      letter-spacing: 1px;
+      flex-shrink: 0;
+    }
+
+    .start-items {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--win-gray);
+    }
+
+    .start-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 8px;
+      font-size: 11px;
+      cursor: pointer;
+      color: var(--win-dark);
+    }
+
+    .start-item:hover {
+      background-color: var(--win-navy);
+      color: var(--win-light);
+    }
+
+    .start-item svg {
+      width: 16px;
+      height: 16px;
+      display: block;
+    }
+
+    .start-separator {
+      height: 2px;
+      margin: 3px 4px;
+      border-top: 1px solid var(--win-shadow);
+      border-bottom: 1px solid var(--win-light);
+    }
+
+    /* ==========================================================================
+       LOGIN MODAL & STICKY NOTE
+       ========================================================================== */
+    #login-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(0, 0, 0, 0.25);
+      z-index: 8000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    #login-modal {
+      width: 390px;
+      position: relative;
+      z-index: 8001;
+    }
+
+    .sticky-note {
+      position: absolute;
+      top: -22px;
+      right: -24px;
+      width: 152px;
+      background-color: #FFFF99;
+      border: 1px solid #C8B400;
+      box-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+      padding: 8px 9px;
+      font-family: 'Courier New', monospace;
+      font-size: 11px;
+      color: #222;
+      transform: rotate(3deg);
+      z-index: 8010;
+      line-height: 1.35;
+    }
+
+    .sticky-note::before {
+      content: '';
+      position: absolute;
+      top: -6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 42px;
+      height: 11px;
+      background-color: rgba(255, 255, 255, 0.55);
+      border: 1px solid rgba(0, 0, 0, 0.15);
+    }
+
+    .login-grid {
+      display: grid;
+      grid-template-columns: 95px 1fr;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .win-input {
+      font-family: var(--win-font);
+      font-size: 12px;
+      padding: 3px 5px;
+      background-color: var(--win-field);
+      color: var(--win-dark);
+      border-top: 2px solid var(--win-shadow);
+      border-left: 2px solid var(--win-shadow);
+      border-right: 2px solid var(--win-light);
+      border-bottom: 2px solid var(--win-light);
+      box-shadow: inset 1px 1px 0 var(--win-dark);
+      outline: none;
+      width: 100%;
+    }
+
+    .win-input[readonly] {
+      background-color: #E4E4E4;
+      color: #333;
+    }
+
+    /* ==========================================================================
+       WIZARD SPECIFIC STYLES
+       ========================================================================== */
+    .wizard-layout {
+      display: flex;
+      gap: 10px;
+      height: 295px;
+    }
+
+    .wizard-banner {
+      width: 135px;
+      background: linear-gradient(180deg, #000080 0%, #003399 65%, #008080 100%);
+      color: var(--win-light);
+      padding: 12px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-top: 1px solid var(--win-shadow);
+      border-left: 1px solid var(--win-shadow);
+      border-right: 1px solid var(--win-light);
+      border-bottom: 1px solid var(--win-light);
+      flex-shrink: 0;
+    }
+
+    .wizard-banner h3 {
+      margin: 0 0 6px 0;
+      font-size: 13px;
+      line-height: 1.25;
+    }
+
+    .wizard-banner p {
+      margin: 0;
+      font-size: 11px;
+      color: #DFDFDF;
+      line-height: 1.35;
+    }
+
+    .wizard-content {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      padding: 4px 6px;
+    }
+
+    .wizard-step-title {
+      font-size: 13px;
+      font-weight: bold;
+      margin: 0 0 6px 0;
+      padding-bottom: 4px;
+      border-bottom: 1px solid var(--win-shadow);
+      box-shadow: 0 1px 0 var(--win-light);
+    }
+
+    .wizard-step-desc {
+      margin: 0 0 10px 0;
+      font-size: 11px;
+      line-height: 1.4;
+    }
+
+    .checklist-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin-bottom: 8px;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .checklist-item input[type="checkbox"],
+    .checklist-item input[type="radio"] {
+      margin: 1px 0 0 0;
+      cursor: pointer;
+    }
+
+    /* Chunky Win95 Progress Bar */
+    .win-progress-wrap {
+      margin-top: 8px;
+      display: none;
+    }
+
+    .win-progress-wrap.visible {
+      display: block;
+    }
+
+    .win-progress-bar {
+      height: 18px;
+      padding: 2px;
+      background-color: var(--win-field);
+      border-top: 2px solid var(--win-shadow);
+      border-left: 2px solid var(--win-shadow);
+      border-right: 2px solid var(--win-light);
+      border-bottom: 2px solid var(--win-light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .win-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: repeating-linear-gradient(
+        to right,
+        #000080 0px,
+        #000080 8px,
+        #C0C0C0 8px,
+        #C0C0C0 10px
+      );
+      transition: width 0.08s linear;
+    }
+
+    .wizard-footer {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--win-shadow);
+      box-shadow: inset 0 1px 0 var(--win-light);
+      display: flex;
+      justify-content: flex-end;
+      gap: 6px;
+    }
+
+    /* Step 3 Slider */
+    .slider-box {
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+
+    .win-slider {
+      width: 100%;
+      cursor: pointer;
+      accent-color: var(--win-navy);
+    }
+
+    /* Step 4 Runaway Button Area */
+    .step4-arena {
+      position: relative;
+      flex: 1;
+      min-height: 175px;
+      padding: 6px;
+      border: 1px dashed var(--win-shadow);
+      background-color: #DCDCDC;
+    }
+
+    #appeal-btn {
+      position: absolute;
+      left: 10px;
+      top: 118px;
+      z-index: 5;
+      transition: none;
+    }
+
+    /* Notepad & Recycle Bin */
+    .notepad-menubar {
+      display: flex;
+      gap: 10px;
+      padding: 2px 6px 4px 6px;
+      font-size: 11px;
+      border-bottom: 1px solid var(--win-shadow);
+      margin-bottom: 2px;
+    }
+
+    .notepad-textarea {
+      width: 100%;
+      height: 220px;
+      resize: none;
+      font-family: 'Courier New', monospace;
+      font-size: 12px;
+      line-height: 1.4;
+      padding: 8px;
+      background-color: #FBF9F2;
+      color: #4A4A4A;
+      border: none;
+      outline: none;
+    }
+
+    .recycle-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      background-color: var(--win-field);
+    }
+
+    .recycle-table th {
+      text-align: left;
+      background-color: var(--win-gray);
+      border-top: 1px solid var(--win-light);
+      border-left: 1px solid var(--win-light);
+      border-right: 1px solid var(--win-shadow);
+      border-bottom: 1px solid var(--win-shadow);
+      padding: 3px 6px;
+      font-weight: normal;
+    }
+
+    .recycle-table td {
+      padding: 4px 6px;
+      border-bottom: 1px dotted #DFDFDF;
+    }
+
+    .recycle-table tr:hover td {
+      background-color: var(--win-navy);
+      color: var(--win-light);
+    }
+
+    /* Dialog Modal (Error/Warning popups) */
+    .dialog-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .dialog-msg {
+      font-size: 12px;
+      line-height: 1.45;
+      padding-top: 2px;
+    }
+
+    .inline-alert {
+      margin-top: 6px;
+      padding: 5px 7px;
+      background-color: #FFFFCC;
+      border: 1px solid var(--win-shadow);
+      font-size: 11px;
+      color: #800000;
+      display: none;
+    }
+
+    .inline-alert.visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       SHOT 2: MINI-APPS, ELFY, BSOD, INDIE SANTA & SHUTDOWN
+       ========================================================================== */
+    .wizard-menubar {
+      display: flex;
+      gap: 10px;
+      padding: 2px 6px 4px 6px;
+      font-size: 11px;
+      border-bottom: 1px solid var(--win-shadow);
+      margin-bottom: 8px;
+      position: relative;
+    }
+
+    .menu-trigger {
+      cursor: pointer;
+      padding: 1px 5px;
+    }
+
+    .menu-trigger:hover {
+      background-color: var(--win-navy);
+      color: var(--win-light);
+    }
+
+    .menu-dropdown {
+      position: absolute;
+      top: 20px;
+      left: 4px;
+      min-width: 130px;
+      z-index: 50;
+      display: none;
+      padding: 2px;
+    }
+
+    .menu-dropdown.open {
+      display: block;
+    }
+
+    .paint-canvas {
+      background-color: #FFFFFF;
+      cursor: crosshair;
+      display: block;
+      touch-action: none;
+    }
+
+    .mines-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 40px);
+      gap: 2px;
+      justify-content: center;
+      margin: 8px 0;
+    }
+
+    .mine-cell {
+      width: 40px;
+      height: 34px;
+      min-width: 40px;
+      padding: 0;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .mine-cell.revealed {
+      border-top: 1px solid var(--win-shadow);
+      border-left: 1px solid var(--win-shadow);
+      border-right: 1px solid var(--win-light);
+      border-bottom: 1px solid var(--win-light);
+      box-shadow: none;
+      background-color: #DFDFDF;
+      color: #006600;
+      cursor: default;
+    }
+
+    .mine-cell.mine-hit {
+      background-color: #CC0000;
+      color: #FFFFFF;
+    }
+
+    .taskmgr-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      background-color: var(--win-field);
+    }
+
+    .taskmgr-table th {
+      text-align: left;
+      background-color: var(--win-gray);
+      border: 1px solid var(--win-shadow);
+      padding: 3px 6px;
+      font-weight: normal;
+    }
+
+    .taskmgr-table td {
+      padding: 4px 6px;
+      cursor: pointer;
+    }
+
+    .taskmgr-table tr.selected td {
+      background-color: var(--win-navy);
+      color: var(--win-light);
+    }
+
+    /* Elfy Assistant */
+    #elfy-widget {
+      position: fixed;
+      bottom: 38px;
+      right: 14px;
+      z-index: 8500;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    #elfy-widget > * {
+      pointer-events: auto;
+    }
+
+    .elfy-bubble {
+      width: 230px;
+      background-color: #FFFFCC;
+      border: 1px solid #000000;
+      box-shadow: 2px 2px 0 #000000;
+      padding: 8px 22px 8px 9px;
+      font-size: 11px;
+      line-height: 1.35;
+      color: #000000;
+      position: relative;
+    }
+
+    .elfy-bubble.hidden {
+      display: none;
+    }
+
+    .elfy-close {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      width: 15px;
+      height: 14px;
+      padding: 0;
+      font-size: 10px;
+      font-weight: bold;
+      background: var(--win-gray);
+      border-top: 1px solid var(--win-light);
+      border-left: 1px solid var(--win-light);
+      border-right: 1px solid var(--win-dark);
+      border-bottom: 1px solid var(--win-dark);
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    #elfy-avatar {
+      cursor: pointer;
+      animation: elfy-bounce 2.2s steps(2, end) infinite;
+      background: transparent;
+      border: none;
+      padding: 0;
+    }
+
+    @keyframes elfy-bounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* BSOD, Indie Santa, Shutdown */
+    #bsod-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: #0000AA;
+      color: #FFFFFF;
+      font-family: 'Courier New', monospace;
+      z-index: 99999;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      padding: 40px 12%;
+      font-size: 15px;
+      line-height: 1.6;
+    }
+
+    #bsod-overlay.open {
+      display: flex;
+    }
+
+    .bsod-header {
+      background-color: #AAAAAA;
+      color: #0000AA;
+      font-weight: bold;
+      padding: 2px 10px;
+      align-self: center;
+      margin-bottom: 24px;
+    }
+
+    #indie-overlay {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #1B4332 0%, #8B0000 55%, #B85D00 100%);
+      color: #FFF8E7;
+      z-index: 99998;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    #indie-overlay.open {
+      display: flex;
+    }
+
+    .indie-card {
+      max-width: 520px;
+      background-color: #1A1A1A;
+      border: 3px solid #FFD700;
+      box-shadow: 6px 6px 0 #000000;
+      padding: 24px;
+      text-align: center;
+    }
+
+    #shutdown-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: #000000;
+      color: #FF8800;
+      font-family: 'Courier New', monospace;
+      z-index: 99999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 18px;
+      text-align: center;
+      padding: 24px;
+    }
+
+    #shutdown-overlay.open {
+      display: flex;
+    }
+
+    /* Desktop Context Menu & Excel 95 */
+    #desktop-context-menu {
+      position: fixed;
+      min-width: 170px;
+      z-index: 9600;
+      display: none;
+      padding: 2px;
+      background-color: var(--win-gray);
+    }
+
+    #desktop-context-menu.open {
+      display: block;
+    }
+
+    .excel-formulabar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 6px;
+      font-size: 11px;
+    }
+
+    .excel-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+      background-color: #FFFFFF;
+    }
+
+    .excel-table th {
+      background-color: var(--win-gray);
+      border: 1px solid var(--win-shadow);
+      padding: 3px 6px;
+      text-align: center;
+      font-weight: bold;
+    }
+
+    .excel-table td {
+      border: 1px solid #DFDFDF;
+      padding: 3px 6px;
+    }
+
+    .excel-row-num {
+      background-color: var(--win-gray);
+      border: 1px solid var(--win-shadow) !important;
+      text-align: center;
+      width: 24px;
+      font-weight: bold;
+    }
+
+    .foreclosure-notice {
+      background-color: #FFFFCC;
+      border: 3px solid #CC0000;
+      padding: 18px 22px;
+      text-align: center;
+      max-width: 340px;
+    }
+  </style>
+</head>
+<body>
+  <!-- DESKTOP -->
+  <main id="desktop" aria-label="SantaOS 95 Desktop">
+    <div id="desktop-wallpaper" aria-hidden="true">
+      <div class="wallpaper-frame">
+        <svg width="320" height="220" viewBox="0 0 160 110" shape-rendering="crispEdges" style="display:block;border:2px solid #808080;">
+          <!-- Snowy North Pole Night Backdrop -->
+          <rect x="0" y="0" width="160" height="110" fill="#0B2545"/>
+          <rect x="0" y="82" width="160" height="28" fill="#E8F1F5"/>
+          <!-- Pixel Stars & Pine Trees -->
+          <rect x="14" y="12" width="2" height="2" fill="#FFF"/>
+          <rect x="140" y="16" width="2" height="2" fill="#FFF"/>
+          <rect x="80" y="8" width="2" height="2" fill="#FFE66D"/>
+          <polygon points="18,82 28,44 38,82" fill="#1B4332"/>
+          <polygon points="122,82 134,40 146,82" fill="#1B4332"/>
+
+          <!-- RUDOLPH (Photobombing center-top) -->
+          <!-- Antlers -->
+          <rect x="64" y="12" width="3" height="18" fill="#5C3A21"/>
+          <rect x="58" y="16" width="6" height="3" fill="#5C3A21"/>
+          <rect x="93" y="12" width="3" height="18" fill="#5C3A21"/>
+          <rect x="96" y="16" width="6" height="3" fill="#5C3A21"/>
+          <!-- Ears -->
+          <rect x="57" y="28" width="7" height="5" fill="#8D5524"/>
+          <rect x="96" y="28" width="7" height="5" fill="#8D5524"/>
+          <!-- Head -->
+          <rect x="64" y="26" width="32" height="30" fill="#8D5524"/>
+          <rect x="68" y="42" width="24" height="14" fill="#C68642"/>
+          <!-- Eyes -->
+          <rect x="70" y="33" width="4" height="4" fill="#FFF"/>
+          <rect x="86" y="33" width="4" height="4" fill="#FFF"/>
+          <rect x="71" y="34" width="2" height="2" fill="#000"/>
+          <rect x="87" y="34" width="2" height="2" fill="#000"/>
+          <!-- Glowing Red Nose -->
+          <rect x="75" y="43" width="10" height="8" fill="#FF0000"/>
+          <rect x="77" y="45" width="3" height="2" fill="#FF9999"/>
+
+          <!-- SANTA CLAUS (Left) -->
+          <!-- Hat -->
+          <polygon points="24,48 44,24 62,48" fill="#CC0000"/>
+          <rect x="22" y="46" width="42" height="7" fill="#FFFFFF"/>
+          <rect x="41" y="20" width="6" height="6" fill="#FFFFFF"/>
+          <!-- Face -->
+          <rect x="26" y="53" width="34" height="24" fill="#FFCC99"/>
+          <!-- Rosy Cheeks & Eyes -->
+          <rect x="33" y="60" width="3" height="3" fill="#000"/>
+          <rect x="48" y="60" width="3" height="3" fill="#000"/>
+          <rect x="28" y="64" width="5" height="3" fill="#FF8888"/>
+          <rect x="53" y="64" width="5" height="3" fill="#FF8888"/>
+          <!-- Beard & Smile -->
+          <rect x="24" y="69" width="38" height="22" fill="#FFFFFF"/>
+          <rect x="37" y="71" width="12" height="4" fill="#CC3333"/>
+          <!-- Red Suit -->
+          <rect x="18" y="86" width="50" height="24" fill="#CC0000"/>
+          <rect x="40" y="86" width="6" height="24" fill="#FFFFFF"/>
+
+          <!-- MRS. SANTA (Right) -->
+          <!-- White Bun & Hair -->
+          <rect x="106" y="28" width="18" height="10" fill="#FFFFFF"/>
+          <rect x="96" y="38" width="38" height="12" fill="#FFFFFF"/>
+          <!-- Face -->
+          <rect x="99" y="48" width="32" height="28" fill="#FFCC99"/>
+          <!-- Glasses & Eyes -->
+          <rect x="103" y="55" width="9" height="6" fill="none" stroke="#333" stroke-width="1"/>
+          <rect x="118" y="55" width="9" height="6" fill="none" stroke="#333" stroke-width="1"/>
+          <rect x="112" y="57" width="6" height="1" fill="#333"/>
+          <rect x="106" y="57" width="3" height="3" fill="#000"/>
+          <rect x="121" y="57" width="3" height="3" fill="#000"/>
+          <!-- Rosy Cheeks & Smile -->
+          <rect x="101" y="63" width="4" height="3" fill="#FF8888"/>
+          <rect x="125" y="63" width="4" height="3" fill="#FF8888"/>
+          <rect x="110" y="68" width="10" height="3" fill="#CC3333"/>
+          <!-- Holiday Sweater -->
+          <rect x="92" y="76" width="46" height="34" fill="#007733"/>
+          <rect x="92" y="76" width="46" height="5" fill="#FFFFFF"/>
+          <rect x="110" y="86" width="10" height="10" fill="#CC0000"/>
+
+          <!-- 1994 Camera Date Stamp -->
+          <text x="112" y="106" fill="#FF8800" font-family="Courier New, monospace" font-size="8" font-weight="bold">12/24/94</text>
+        </svg>
+        <div class="wallpaper-caption">SANTA_FAM_94.BMP — "Before Q4 Restructuring"</div>
+      </div>
+    </div>
+    <div id="desktop-icons"></div>
+    <!-- Windows are dynamically mounted here -->
+  </main>
+
+  <!-- LOGIN MODAL (Appears automatically on load) -->
+  <div id="login-overlay" role="dialog" aria-modal="true" aria-labelledby="login-title">
+    <div id="login-modal" class="win-window" style="position: relative;">
+      <div class="sticky-note" aria-label="Sticky note with password">
+        <strong>REMINDER:</strong><br />
+        Password: <strong>ho_ho_no123</strong><br />
+        <span style="font-size:11px; color:#333;">- IT Dept (laid off)</span>
+      </div>
+      <div class="title-bar" style="cursor: default;">
+        <div class="title-bar-left">
+          <span id="login-title">Santa Inc. Network Logon</span>
+        </div>
+      </div>
+      <form id="login-form" class="win-body">
+        <div class="dialog-row" style="margin-bottom: 12px;">
+          <div id="login-key-icon"></div>
+          <div class="dialog-msg">
+            Enter your Santa Inc. network password to begin mandatory offboarding.
+          </div>
+        </div>
+        <div class="login-grid">
+          <label for="login-emp">Employee ID:</label>
+          <input id="login-emp" class="win-input" type="text" value="EMP-0001 - Nicholas Claus" readonly />
+          <label for="login-pass">Password:</label>
+          <input id="login-pass" class="win-input" type="password" placeholder="Enter password..." autofocus />
+        </div>
+        <div id="login-status" class="win-statusbar-cell" style="margin-bottom: 10px; background: #DFDFDF; min-height: 20px;">
+          Status: Awaiting credentials...
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 6px;">
+          <button type="submit" class="win-btn primary">OK</button>
+          <button type="button" class="win-btn" disabled title="Termination is mandatory">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- START MENU -->
+  <div id="start-menu" class="bevel-out" role="menu" aria-label="Start Menu">
+    <div class="start-sidebar">SantaOS 95</div>
+    <div id="start-menu-items" class="start-items"></div>
+  </div>
+
+  <!-- TASKBAR -->
+  <footer id="taskbar">
+    <button id="start-btn" class="win-btn" type="button" aria-haspopup="true" aria-expanded="false">
+      <span id="start-logo"></span>
+      <span>Start</span>
+    </button>
+    <div class="taskbar-divider"></div>
+    <div id="taskbar-windows"></div>
+    <div id="system-tray">
+      <button id="mute-btn" type="button" title="Toggle Retro Audio" aria-label="Toggle Mute"></button>
+      <span id="tray-clock">DEC 30  12:00 PM</span>
+    </div>
+  </footer>
+
+  <!-- ELFY (CLIPPY PARODY ASSISTANT) -->
+  <aside id="elfy-widget" aria-label="Elfy Assistant">
+    <div id="elfy-bubble" class="elfy-bubble">
+      <button id="elfy-close" class="elfy-close" type="button" title="Dismiss tip" aria-label="Dismiss Elfy tip">X</button>
+      <div id="elfy-text"></div>
+    </div>
+    <button id="elfy-avatar" type="button" title="Click Elfy for another layoff tip" aria-label="Elfy Assistant"></button>
+  </aside>
+
+  <!-- BSOD OVERLAY -->
+  <div id="bsod-overlay" role="alertdialog" aria-modal="true" tabindex="-1">
+    <div class="bsod-header">SantaOS 95</div>
+    <p>A fatal exception HO has occurred at 1225:SANTA_INC. The current career has been terminated.</p>
+    <p>* Press any key to terminate corporate employment.<br />* Press any key to start your Indie Christmas...</p>
+    <p style="margin-top: 24px; text-align: center;">Press any key to continue _</p>
+  </div>
+
+  <!-- INDIE SANTA LAUNCH SCREEN -->
+  <div id="indie-overlay" role="dialog" aria-modal="true">
+    <div class="indie-card">
+      <div style="font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: bold; color: #FFD700; margin-bottom: 8px;">Workshop Garage Edition v1.0</div>
+      <h1 style="margin: 0 0 12px 0; font-size: 22px; color: #FFFFFF;">INDIE SANTA LAUNCH SCREEN</h1>
+      <p style="font-size: 13px; line-height: 1.5; margin: 0 0 16px 0; color: #F0E6D2;">
+        Goodbye, Q4 synergy! Nicholas Claus has launched <strong>Claus &amp; Co. Artisanal Toys</strong> out of a rented North Pole garage. Zero shareholders. 100% chimney-compatible.
+      </p>
+      <div style="background: #2B2B2B; border: 1px solid #FFD700; padding: 10px; font-size: 12px; margin-bottom: 18px; text-align: left;">
+        <div>+ Rudolph Re-hired (Paid in premium carrots)</div>
+        <div>+ Sleigh Upgraded: 100% Open-Source</div>
+        <div>+ Spicy Ramen Status: Optional</div>
+      </div>
+      <button id="indie-reboot-btn" type="button" class="win-btn primary" style="padding: 6px 16px; height: 28px;">
+        Reboot to Windows 95
+      </button>
+    </div>
+  </div>
+
+  <!-- SHUTDOWN OVERLAY -->
+  <div id="shutdown-overlay" role="dialog" aria-modal="true">
+    <div style="font-size: 20px; font-weight: bold;">It is now safe to turn off your sleigh.</div>
+    <button id="power-on-btn" type="button" class="win-btn">Power On SantaOS 95</button>
+  </div>
+
+  <!-- DESKTOP CONTEXT MENU -->
+  <div id="desktop-context-menu" class="bevel-out" role="menu" aria-label="Desktop Context Menu">
+    <div class="start-item" data-ctx="refresh">Refresh</div>
+    <div class="start-item" data-ctx="arrange">Arrange Icons</div>
+    <div class="start-separator"></div>
+    <div class="start-item" data-ctx="new-folder">New &gt; Folder</div>
+    <div class="start-separator"></div>
+    <div class="start-item" data-ctx="properties"><strong>Properties</strong></div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. RETRO WEB AUDIO SYNTHESIZER (Zero external assets)
+       ========================================================================== */
+    const RetroAudio = (() => {
+      let ctx = null;
+      let muted = false;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function tone(freq, duration, type = 'square', gainVal = 0.06, delay = 0) {
+        if (muted) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(gainVal, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + duration);
+      }
+
+      return {
+        isMuted: () => muted,
+        toggleMute: () => {
+          muted = !muted;
+          if (!muted) tone(660, 0.06, 'sine', 0.05);
+          return muted;
+        },
+        click: () => tone(900, 0.03, 'square', 0.03),
+        ding: () => {
+          tone(784, 0.12, 'triangle', 0.07, 0);
+          tone(1046.5, 0.22, 'triangle', 0.07, 0.09);
+        },
+        error: () => {
+          tone(196, 0.18, 'sawtooth', 0.06, 0);
+          tone(146.8, 0.28, 'sawtooth', 0.06, 0.08);
+        }
+      };
+    })();
+
+    /* ==========================================================================
+       2. CRISP INLINE SVG ICONS
+       ========================================================================== */
+    const ICONS = {
+      startFlag: `<svg width="14" height="14" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <rect x="1" y="2" width="6" height="5" fill="#FF0000"/>
+        <rect x="8" y="2" width="6" height="5" fill="#00AA00"/>
+        <rect x="1" y="8" width="6" height="5" fill="#0000FF"/>
+        <rect x="8" y="8" width="6" height="5" fill="#FFCC00"/>
+      </svg>`,
+      wizard: `<svg width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <rect x="3" y="4" width="26" height="24" fill="#C0C0C0" stroke="#000"/>
+        <rect x="4" y="5" width="24" height="4" fill="#000080"/>
+        <rect x="6" y="11" width="20" height="14" fill="#FFF"/>
+        <rect x="8" y="13" width="12" height="2" fill="#808080"/>
+        <rect x="8" y="17" width="16" height="2" fill="#808080"/>
+        <rect x="18" y="20" width="6" height="3" fill="#CC0000"/>
+      </svg>`,
+      sleigh: `<svg width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <rect x="5" y="13" width="19" height="8" fill="#AA0000" stroke="#000"/>
+        <rect x="2" y="22" width="27" height="3" fill="#FFD700" stroke="#000"/>
+        <rect x="7" y="10" width="6" height="3" fill="#00AA00"/>
+        <line x1="4" y1="4" x2="28" y2="28" stroke="#FF0000" stroke-width="3"/>
+      </svg>`,
+      recycle: `<svg width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <polygon points="7,8 25,8 23,28 9,28" fill="#DFDFDF" stroke="#000"/>
+        <rect x="5" y="5" width="22" height="3" fill="#808080" stroke="#000"/>
+        <rect x="12" y="3" width="8" height="2" fill="#808080" stroke="#000"/>
+        <rect x="11" y="13" width="10" height="10" fill="#008000"/>
+        <rect x="14" y="15" width="4" height="6" fill="#DFDFDF"/>
+      </svg>`,
+      notepad: `<svg width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <rect x="6" y="4" width="20" height="25" fill="#FFFFF0" stroke="#000"/>
+        <rect x="6" y="4" width="20" height="4" fill="#008080" stroke="#000"/>
+        <rect x="9" y="11" width="14" height="2" fill="#808080"/>
+        <rect x="9" y="15" width="11" height="2" fill="#808080"/>
+        <rect x="9" y="19" width="14" height="2" fill="#808080"/>
+        <rect x="9" y="23" width="8" height="2" fill="#CC0000"/>
+      </svg>`,
+      errorX: `<svg width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <circle cx="16" cy="16" r="13" fill="#CC0000" stroke="#000" stroke-width="2"/>
+        <line x1="10" y1="10" x2="22" y2="22" stroke="#FFF" stroke-width="3"/>
+        <line x1="22" y1="10" x2="10" y2="22" stroke="#FFF" stroke-width="3"/>
+      </svg>`,
+      warning: `<svg width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <polygon points="16,3 30,28 2,28" fill="#FFCC00" stroke="#000" stroke-width="2"/>
+        <rect x="15" y="11" width="2" height="9" fill="#000"/>
+        <rect x="15" y="22" width="2" height="3" fill="#000"/>
+      </svg>`,
+      key: `<svg width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <circle cx="11" cy="12" r="6" fill="#FFD700" stroke="#000" stroke-width="2"/>
+        <circle cx="11" cy="12" r="2" fill="#C0C0C0"/>
+        <rect x="15" y="11" width="13" height="3" fill="#FFD700" stroke="#000"/>
+        <rect x="23" y="14" width="3" height="4" fill="#FFD700" stroke="#000"/>
+      </svg>`,
+      speakerOn: `<svg width="14" height="14" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <polygon points="2,6 5,6 9,2 9,14 5,10 2,10" fill="#000"/>
+        <path d="M11 5 Q13 8 11 11" stroke="#000" fill="none" stroke-width="1.5"/>
+        <path d="M13 3 Q16 8 13 13" stroke="#000" fill="none" stroke-width="1.5"/>
+      </svg>`,
+      speakerOff: `<svg width="14" height="14" viewBox="0 0 16 16" shape-rendering="crispEdges">
+        <polygon points="2,6 5,6 9,2 9,14 5,10 2,10" fill="#808080"/>
+        <line x1="11" y1="5" x2="15" y2="11" stroke="#CC0000" stroke-width="2"/>
+        <line x1="15" y1="5" x2="11" y2="11" stroke="#CC0000" stroke-width="2"/>
+      </svg>`,
+      outlook: `<svg width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <rect x="3" y="7" width="26" height="18" fill="#FFFFF0" stroke="#000" stroke-width="2"/>
+        <polyline points="3,7 16,18 29,7" fill="none" stroke="#000080" stroke-width="2"/>
+        <circle cx="26" cy="8" r="5" fill="#CC0000" stroke="#000"/>
+        <rect x="25" y="5" width="2" height="6" fill="#FFF"/>
+      </svg>`,
+      taskmgr: `<svg width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <rect x="3" y="4" width="26" height="24" fill="#000" stroke="#808080" stroke-width="2"/>
+        <polyline points="5,20 10,20 13,10 17,24 21,14 24,18 27,18" fill="none" stroke="#00FF00" stroke-width="2"/>
+      </svg>`,
+      paint: `<svg width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <rect x="4" y="6" width="22" height="20" fill="#FFF" stroke="#000" stroke-width="2"/>
+        <rect x="7" y="9" width="6" height="6" fill="#FF0000"/>
+        <rect x="14" y="13" width="8" height="8" fill="#0000FF"/>
+        <line x1="20" y1="24" x2="29" y2="6" stroke="#8B4513" stroke-width="3"/>
+      </svg>`,
+      mines: `<svg width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <rect x="3" y="3" width="26" height="26" fill="#C0C0C0" stroke="#000" stroke-width="2"/>
+        <circle cx="16" cy="16" r="6" fill="#000"/>
+        <line x1="16" y1="6" x2="16" y2="26" stroke="#000" stroke-width="2"/>
+        <line x1="6" y1="16" x2="26" y2="16" stroke="#000" stroke-width="2"/>
+        <rect x="13" y="13" width="3" height="3" fill="#FFF"/>
+      </svg>`,
+      elfy: `<svg width="46" height="54" viewBox="0 0 46 54" shape-rendering="crispEdges">
+        <polygon points="23,2 10,16 36,16" fill="#008800" stroke="#000" stroke-width="2"/>
+        <circle cx="23" cy="2" r="3" fill="#FFCC00" stroke="#000"/>
+        <path d="M15 18 V40 A8 8 0 0 0 31 40 V22 A5 5 0 0 0 21 22 V38 A2 2 0 0 0 25 38 V25" fill="none" stroke="#C0C0C0" stroke-width="4"/>
+        <path d="M15 18 V40 A8 8 0 0 0 31 40 V22 A5 5 0 0 0 21 22 V38 A2 2 0 0 0 25 38 V25" fill="none" stroke="#000" stroke-width="1.5"/>
+        <circle cx="19" cy="23" r="2.5" fill="#FFF" stroke="#000"/>
+        <circle cx="27" cy="23" r="2.5" fill="#FFF" stroke="#000"/>
+        <rect x="19" y="22" width="1.5" height="1.5" fill="#000"/>
+        <rect x="27" y="22" width="1.5" height="1.5" fill="#000"/>
+      </svg>`,
+      excel: `<svg width="32" height="32" viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <rect x="4" y="4" width="24" height="24" fill="#FFF" stroke="#000" stroke-width="2"/>
+        <rect x="4" y="4" width="24" height="6" fill="#008000"/>
+        <line x1="12" y1="10" x2="12" y2="28" stroke="#808080"/>
+        <line x1="20" y1="10" x2="20" y2="28" stroke="#808080"/>
+        <line x1="4" y1="16" x2="28" y2="16" stroke="#808080"/>
+        <line x1="4" y1="22" x2="28" y2="22" stroke="#808080"/>
+        <text x="6" y="25" fill="#008000" font-family="sans-serif" font-size="11" font-weight="bold">X</text>
+      </svg>`
+    };
+
+    /* ==========================================================================
+       3. WINDOW MANAGER (Drag, Focus/Z-Index, Minimize, Close, Taskbar Sync)
+       ========================================================================== */
+    const WindowManager = (() => {
+      let zCounter = 100;
+      const windows = new Map(); // id -> { el, title, iconHtml, minimized }
+      const desktopEl = document.getElementById('desktop');
+      const taskbarWindowsEl = document.getElementById('taskbar-windows');
+
+      function focus(id) {
+        const entry = windows.get(id);
+        if (!entry) return;
+        entry.minimized = false;
+        entry.el.classList.remove('minimized');
+        zCounter += 1;
+        entry.el.style.zIndex = zCounter;
+        windows.forEach((w, wid) => {
+          w.el.classList.toggle('inactive', wid !== id);
+        });
+        renderTaskbar();
+      }
+
+      function minimize(id) {
+        const entry = windows.get(id);
+        if (!entry) return;
+        RetroAudio.click();
+        entry.minimized = true;
+        entry.el.classList.add('minimized');
+        entry.el.classList.add('inactive');
+        renderTaskbar();
+      }
+
+      function close(id) {
+        const entry = windows.get(id);
+        if (!entry) return;
+        RetroAudio.click();
+        entry.el.remove();
+        windows.delete(id);
+        renderTaskbar();
+      }
+
+      function renderTaskbar() {
+        taskbarWindowsEl.innerHTML = '';
+        windows.forEach((w, id) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          const isActive = !w.minimized && !w.el.classList.contains('inactive');
+          btn.className = `win-btn taskbar-tab ${isActive ? 'active' : ''}`;
+          btn.innerHTML = `<span style="display:inline-flex;width:14px;height:14px;flex-shrink:0;">${w.miniIcon || ''}</span><span style="overflow:hidden;text-overflow:ellipsis;">${w.title}</span>`;
+          btn.addEventListener('click', () => {
+            RetroAudio.click();
+            if (w.minimized || w.el.classList.contains('inactive')) {
+              focus(id);
+            } else {
+              minimize(id);
+            }
+          });
+          taskbarWindowsEl.appendChild(btn);
+        });
+      }
+
+      function makeDraggable(winEl, handleEl, id) {
+        let dragging = false;
+        let offsetX = 0;
+        let offsetY = 0;
+
+        handleEl.addEventListener('mousedown', (e) => {
+          if (e.target.closest('.title-btn')) return;
+          dragging = true;
+          focus(id);
+          const rect = winEl.getBoundingClientRect();
+          offsetX = e.clientX - rect.left;
+          offsetY = e.clientY - rect.top;
+          e.preventDefault();
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          if (!dragging) return;
+          const maxX = Math.max(0, window.innerWidth - 120);
+          const maxY = Math.max(0, window.innerHeight - 60);
+          const nextX = Math.min(maxX, Math.max(-winEl.offsetWidth + 100, e.clientX - offsetX));
+          const nextY = Math.min(maxY, Math.max(0, e.clientY - offsetY));
+          winEl.style.left = `${nextX}px`;
+          winEl.style.top = `${nextY}px`;
+        });
+
+        window.addEventListener('mouseup', () => {
+          dragging = false;
+        });
+      }
+
+      function create({ id, title, width = 460, x = 140, y = 40, minimizable = true, bodyHtml = '', statusHtml = '', onMount }) {
+        if (windows.has(id)) {
+          focus(id);
+          return windows.get(id).el;
+        }
+
+        const winEl = document.createElement('section');
+        winEl.className = 'win-window';
+        winEl.style.width = `${width}px`;
+        winEl.style.left = `${Math.max(12, Math.min(x, window.innerWidth - width - 16))}px`;
+        winEl.style.top = `${Math.max(12, Math.min(y, window.innerHeight - 220))}px`;
+
+        winEl.innerHTML = `
+          <div class="title-bar">
+            <div class="title-bar-left"><span>${title}</span></div>
+            <div class="title-bar-controls">
+              ${minimizable ? '<button type="button" class="title-btn" data-action="min" title="Minimize">_</button>' : ''}
+              <button type="button" class="title-btn" data-action="close" title="Close">X</button>
+            </div>
+          </div>
+          <div class="win-body">${bodyHtml}</div>
+          ${statusHtml ? `<div class="win-statusbar">${statusHtml}</div>` : ''}
+        `;
+
+        desktopEl.appendChild(winEl);
+        windows.set(id, { el: winEl, title, minimized: false });
+
+        winEl.addEventListener('mousedown', () => focus(id));
+        const minBtn = winEl.querySelector('[data-action="min"]');
+        if (minBtn) minBtn.addEventListener('click', () => minimize(id));
+        winEl.querySelector('[data-action="close"]').addEventListener('click', () => close(id));
+
+        makeDraggable(winEl, winEl.querySelector('.title-bar'), id);
+        focus(id);
+
+        if (typeof onMount === 'function') onMount(winEl);
+        return winEl;
+      }
+
+      function showDialog({ id, title, iconHtml, message, sound = 'error', width = 360 }) {
+        if (sound === 'error') RetroAudio.error();
+        else if (sound === 'ding') RetroAudio.ding();
+
+        const existing = windows.get(id);
+        if (existing) close(id);
+
+        create({
+          id,
+          title,
+          width,
+          x: Math.round((window.innerWidth - width) / 2) + (Math.random() * 24 - 12),
+          y: Math.round((window.innerHeight - 180) / 2) + (Math.random() * 24 - 12),
+          minimizable: false,
+          bodyHtml: `
+            <div class="dialog-row">
+              <div style="flex-shrink:0;">${iconHtml}</div>
+              <div class="dialog-msg">${message}</div>
+            </div>
+            <div style="display:flex;justify-content:center;">
+              <button type="button" class="win-btn primary" data-dialog-ok>OK</button>
+            </div>
+          `,
+          onMount: (el) => {
+            el.querySelector('[data-dialog-ok]').addEventListener('click', () => close(id));
+          }
+        });
+      }
+
+      return { create, close, focus, minimize, showDialog };
+    })();
+
+    /* ==========================================================================
+       4. APP CONTENT & 4-STEP OFFBOARDING WIZARD
+       ========================================================================== */
+    const WizardState = {
+      step: 1,
+      checks: {
+        sleighKeys: false,
+        velvetSuit: false,
+        rudolph: false,
+        workshop: false,
+        gdpr: false,
+        cloudAlgo: false,
+        chimneyBadge: false
+      },
+      gdprStalled: false,
+      npsValue: 10,
+      reason: 'Pivoting to Indie Craftsmanship',
+      appealTries: 0
+    };
+
+    const APPEAL_LABELS = [
+      'Nice try',
+      'HR is at lunch',
+      '404: Empathy Not Found',
+      'Submit Form 1099-NO'
+    ];
+
+    function openOffboardingWizard() {
+      WindowManager.create({
+        id: 'wizard',
+        title: 'HR_Offboarding_Wizard.exe',
+        width: 560,
+        x: 150,
+        y: 38,
+        bodyHtml: `
+          <div class="wizard-menubar">
+            <span class="menu-trigger" id="wiz-help-trigger"><u>H</u>elp</span>
+            <div id="wiz-help-menu" class="bevel-out menu-dropdown">
+              <div class="start-item" id="wiz-about-item">About SantaInc HR...</div>
+            </div>
+          </div>
+          <div class="wizard-layout">
+            <aside class="wizard-banner">
+              <div>
+                <h3>Santa Inc.<br/>Offboarding</h3>
+                <p id="wiz-step-badge">Step 1 of 4</p>
+              </div>
+              <div style="font-size:10px;color:#B8D0FF;line-height:1.3;">
+                Employee:<br/>Nicholas Claus<br/>ID: EMP-0001<br/>Status: Terminated
+              </div>
+            </aside>
+            <section id="wiz-content" class="wizard-content"></section>
+          </div>
+          <div class="wizard-footer">
+            <button id="wiz-back" type="button" class="win-btn">&lt; Back</button>
+            <button id="wiz-next" type="button" class="win-btn primary">Next &gt;</button>
+            <button id="wiz-cancel" type="button" class="win-btn" disabled title="Offboarding cannot be cancelled">Cancel</button>
+          </div>
+        `,
+        statusHtml: `<div class="win-statusbar-cell">Processing Termination: Employee #1 of 1 (Legacy Asset)</div>`,
+        onMount: (winEl) => {
+          const backBtn = winEl.querySelector('#wiz-back');
+          const nextBtn = winEl.querySelector('#wiz-next');
+          const helpTrigger = winEl.querySelector('#wiz-help-trigger');
+          const helpMenu = winEl.querySelector('#wiz-help-menu');
+
+          helpTrigger.addEventListener('click', (e) => {
+            e.stopPropagation();
+            RetroAudio.click();
+            helpMenu.classList.toggle('open');
+          });
+          winEl.querySelector('#wiz-about-item').addEventListener('click', () => {
+            helpMenu.classList.remove('open');
+            triggerBsod();
+          });
+          document.addEventListener('click', () => helpMenu.classList.remove('open'));
+
+          backBtn.addEventListener('click', () => {
+            if (WizardState.step > 1) {
+              RetroAudio.click();
+              WizardState.step -= 1;
+              renderWizardStep(winEl);
+            }
+          });
+
+          nextBtn.addEventListener('click', () => {
+            RetroAudio.click();
+            if (WizardState.step < 4) {
+              WizardState.step += 1;
+              renderWizardStep(winEl);
+            } else {
+              RetroAudio.ding();
+              WindowManager.showDialog({
+                id: 'wiz-done',
+                title: 'Termination Finalized',
+                iconHtml: ICONS.warning,
+                sound: 'ding',
+                message: 'Offboarding complete! Your badge has been deactivated. Please exit via the chimney.'
+              });
+            }
+          });
+
+          renderWizardStep(winEl);
+        }
+      });
+    }
+
+    function renderWizardStep(winEl) {
+      const content = winEl.querySelector('#wiz-content');
+      const badge = winEl.querySelector('#wiz-step-badge');
+      const backBtn = winEl.querySelector('#wiz-back');
+      const nextBtn = winEl.querySelector('#wiz-next');
+
+      badge.textContent = `Step ${WizardState.step} of 4`;
+      backBtn.disabled = WizardState.step === 1;
+      nextBtn.textContent = WizardState.step === 4 ? 'Finish' : 'Next >';
+
+      if (WizardState.step === 1) {
+        content.innerHTML = `
+          <h4 class="wizard-step-title">Step 1: Asset Recovery Checklist</h4>
+          <p class="wizard-step-desc">Confirm surrender of all North Pole corporate property before proceeding:</p>
+          <label class="checklist-item">
+            <input type="checkbox" data-check="sleighKeys" ${WizardState.checks.sleighKeys ? 'checked' : ''} />
+            <span>Return Company Sleigh Keys</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" data-check="velvetSuit" ${WizardState.checks.velvetSuit ? 'checked' : ''} />
+            <span>Surrender Velvet Suit &amp; Magic Belt</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" data-check="rudolph" ${WizardState.checks.rudolph ? 'checked' : ''} />
+            <span>Hand over Rudolph (Tag #RN-01)</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" data-check="workshop" ${WizardState.checks.workshop ? 'checked' : ''} />
+            <span>Acknowledge Repossession of Workshop</span>
+          </label>
+        `;
+        content.querySelectorAll('[data-check]').forEach((cb) => {
+          cb.addEventListener('change', (e) => {
+            const key = e.target.dataset.check;
+            WizardState.checks[key] = e.target.checked;
+            RetroAudio.click();
+            if (key === 'rudolph' && e.target.checked) {
+              WindowManager.showDialog({
+                id: 'rudolph-warning',
+                title: 'Asset Recovery Warning',
+                iconHtml: ICONS.warning,
+                sound: 'error',
+                message: 'Warning: Rudolph refused to get into the HR van.'
+              });
+            }
+          });
+        });
+      } else if (WizardState.step === 2) {
+        content.innerHTML = `
+          <h4 class="wizard-step-title">Step 2: Data &amp; Compliance Purge</h4>
+          <p class="wizard-step-desc">Execute mandatory data sanitization and cloud migration protocols:</p>
+          <label class="checklist-item">
+            <input type="checkbox" data-check="gdpr" ${WizardState.checks.gdpr ? 'checked' : ''} />
+            <span>Delete 2 Billion Kids' Addresses (GDPR)</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" data-check="cloudAlgo" ${WizardState.checks.cloudAlgo ? 'checked' : ''} />
+            <span>Upload Naughty/Nice Algorithm to the Cloud</span>
+          </label>
+          <label class="checklist-item">
+            <input type="checkbox" data-check="chimneyBadge" ${WizardState.checks.chimneyBadge ? 'checked' : ''} />
+            <span>Revoke Chimney Access Badge</span>
+          </label>
+          <div id="gdpr-progress-wrap" class="win-progress-wrap ${WizardState.gdprStalled ? 'visible' : ''}">
+            <div style="font-size:11px;margin-bottom:3px;" id="gdpr-progress-label">
+              ${WizardState.gdprStalled ? 'Purging addresses... 99% (STALLED)' : 'Purging addresses... 0%'}
+            </div>
+            <div class="win-progress-bar">
+              <div id="gdpr-progress-fill" class="win-progress-fill" style="width:${WizardState.gdprStalled ? '99%' : '0%'};"></div>
+            </div>
+          </div>
+          <div id="gdpr-error-box" class="inline-alert ${WizardState.gdprStalled ? 'visible' : ''}">
+            Error: Cannot delete 'Timmy_Jenkins'. He has not returned a defective Nerf gun from 2014.
+          </div>
+        `;
+        content.querySelectorAll('[data-check]').forEach((cb) => {
+          cb.addEventListener('change', (e) => {
+            const key = e.target.dataset.check;
+            WizardState.checks[key] = e.target.checked;
+            RetroAudio.click();
+            if (key === 'gdpr' && e.target.checked && !WizardState.gdprStalled) {
+              runFakeGdprPurge(content);
+            }
+          });
+        });
+      } else if (WizardState.step === 3) {
+        content.innerHTML = `
+          <h4 class="wizard-step-title">Step 3: Exit Survey (Forced Positivity)</h4>
+          <p class="wizard-step-desc">Your candid feedback helps Santa Inc. maximize holiday shareholder value.</p>
+          <div class="bevel-panel slider-box">
+            <div style="display:flex;justify-content:space-between;font-size:11px;margin-bottom:4px;">
+              <span>How likely are you to recommend Santa Inc.?</span>
+              <strong id="nps-readout">10 / 10</strong>
+            </div>
+            <input id="nps-slider" class="win-slider" type="range" min="1" max="10" value="${WizardState.npsValue}" />
+            <div style="display:flex;justify-content:space-between;font-size:10px;color:#555;">
+              <span>1 (Grinch)</span>
+              <span>10 (Ho Ho Ho!)</span>
+            </div>
+            <div id="nps-note" style="font-size:10px;color:#000080;margin-top:4px;min-height:14px;"></div>
+          </div>
+          <div style="font-size:11px;font-weight:bold;margin-bottom:6px;">Primary reason for leaving:</div>
+          ${[
+            'Pivoting to Indie Craftsmanship',
+            'Too Much Joy, Not Enough Synergy',
+            'Reindeer Ate My Laptop'
+          ].map((opt) => `
+            <label class="checklist-item">
+              <input type="radio" name="exit-reason" value="${opt}" ${WizardState.reason === opt ? 'checked' : ''} />
+              <span>${opt}</span>
+            </label>
+          `).join('')}
+        `;
+        const slider = content.querySelector('#nps-slider');
+        const readout = content.querySelector('#nps-readout');
+        const note = content.querySelector('#nps-note');
+
+        slider.addEventListener('input', () => {
+          readout.textContent = `${slider.value} / 10`;
+        });
+        const snapBack = () => {
+          if (Number(slider.value) !== 10) {
+            RetroAudio.error();
+            slider.value = 10;
+            WizardState.npsValue = 10;
+            readout.textContent = '10 / 10';
+            note.textContent = 'HR Policy #95: Morale corrected to 10/10.';
+          }
+        };
+        slider.addEventListener('change', snapBack);
+        slider.addEventListener('mouseup', snapBack);
+        slider.addEventListener('touchend', snapBack);
+
+        content.querySelectorAll('input[name="exit-reason"]').forEach((r) => {
+          r.addEventListener('change', (e) => {
+            RetroAudio.click();
+            WizardState.reason = e.target.value;
+          });
+        });
+      } else if (WizardState.step === 4) {
+        content.innerHTML = `
+          <h4 class="wizard-step-title">Step 4: Severance &amp; Appeal</h4>
+          <p class="wizard-step-desc">Download your severance entitlements or file a formal termination appeal below.</p>
+          <div class="step4-arena" id="step4-arena">
+            <p style="margin:0 0 10px 0;font-size:11px;">
+              <strong>Severance Tier:</strong> Legacy Seasonal Contractor (1,700 yrs)
+            </p>
+            <button id="download-sev-btn" type="button" class="win-btn primary" style="margin-bottom:10px;">
+              Download Severance Package (0.00 KB PDF)
+            </button>
+            <div style="font-size:10px;color:#555;">
+              Disagree with your termination? Click below to submit an appeal:
+            </div>
+            <button id="appeal-btn" type="button" class="win-btn">Appeal Termination</button>
+          </div>
+        `;
+
+        content.querySelector('#download-sev-btn').addEventListener('click', () => {
+          RetroAudio.ding();
+          const text = 'One (1) lukewarm cup of spicy instant noodles (flavor packet sold separately). Good luck out there, champ.';
+          const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'Severance_Package_Nicholas_Claus.txt';
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(url);
+        });
+
+        const arena = content.querySelector('#step4-arena');
+        const appealBtn = content.querySelector('#appeal-btn');
+
+        const evade = () => {
+          const maxX = Math.max(8, arena.clientWidth - appealBtn.offsetWidth - 8);
+          const maxY = Math.max(54, arena.clientHeight - appealBtn.offsetHeight - 8);
+          const nextX = Math.floor(8 + Math.random() * (maxX - 8));
+          const nextY = Math.floor(54 + Math.random() * (maxY - 54));
+          appealBtn.style.left = `${nextX}px`;
+          appealBtn.style.top = `${nextY}px`;
+          appealBtn.textContent = APPEAL_LABELS[WizardState.appealTries % APPEAL_LABELS.length];
+          WizardState.appealTries += 1;
+          RetroAudio.click();
+        };
+
+        arena.addEventListener('mousemove', (e) => {
+          const btnRect = appealBtn.getBoundingClientRect();
+          const cx = btnRect.left + btnRect.width / 2;
+          const cy = btnRect.top + btnRect.height / 2;
+          const dist = Math.hypot(e.clientX - cx, e.clientY - cy);
+          if (dist < 58) evade();
+        });
+        appealBtn.addEventListener('mouseenter', evade);
+        appealBtn.addEventListener('click', (e) => {
+          e.preventDefault();
+          triggerBsod();
+        });
+      }
+    }
+
+    function runFakeGdprPurge(container) {
+      const wrap = container.querySelector('#gdpr-progress-wrap');
+      const fill = container.querySelector('#gdpr-progress-fill');
+      const label = container.querySelector('#gdpr-progress-label');
+      const errBox = container.querySelector('#gdpr-error-box');
+      if (!wrap) return;
+
+      wrap.classList.add('visible');
+      let pct = 0;
+      const timer = setInterval(() => {
+        pct += pct < 85 ? 14 : 3;
+        if (pct >= 99) {
+          pct = 99;
+          clearInterval(timer);
+          WizardState.gdprStalled = true;
+          fill.style.width = '99%';
+          label.textContent = 'Purging addresses... 99% (STALLED)';
+          errBox.classList.add('visible');
+          WindowManager.showDialog({
+            id: 'gdpr-error',
+            title: 'GDPR Purge Error',
+            iconHtml: ICONS.errorX,
+            sound: 'error',
+            message: "Cannot delete 'Timmy_Jenkins'. He has not returned a defective Nerf gun from 2014."
+          });
+          return;
+        }
+        fill.style.width = `${pct}%`;
+        label.textContent = `Purging addresses... ${pct}%`;
+      }, 80);
+    }
+
+    function openMySleighError() {
+      WindowManager.showDialog({
+        id: 'sleigh-error',
+        title: 'My Sleigh [DISCONNECTED]',
+        iconHtml: ICONS.errorX,
+        sound: 'error',
+        message: 'Sleigh has been repossessed by North Pole Asset Recovery.'
+      });
+    }
+
+    function openRecycleBin() {
+      WindowManager.create({
+        id: 'recycle-bin',
+        title: 'Recycle Bin',
+        width: 440,
+        x: 200,
+        y: 80,
+        bodyHtml: `
+          <div class="bevel-in" style="height: 170px; overflow: auto;">
+            <table class="recycle-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Original Location</th>
+                  <th>Size</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Christmas_Spirit.dll</td><td>C:\\NorthPole\\System32</td><td>0 KB</td></tr>
+                <tr><td>Reindeer_Budget_2027.xls</td><td>C:\\Finance\\Cuts</td><td>142 KB</td></tr>
+                <tr><td>Pension_Plan.pdf</td><td>C:\\HR\\Promises</td><td>404 KB</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:8px;">
+            <button type="button" class="win-btn" id="restore-btn">Restore All</button>
+            <button type="button" class="win-btn" disabled>Empty Recycle Bin</button>
+          </div>
+        `,
+        statusHtml: `<div class="win-statusbar-cell">3 object(s)</div>`,
+        onMount: (el) => {
+          el.querySelector('#restore-btn').addEventListener('click', () => {
+            WindowManager.showDialog({
+              id: 'restore-denied',
+              title: 'Recycle Bin',
+              iconHtml: ICONS.errorX,
+              sound: 'error',
+              message: 'Access Denied: Christmas_Spirit.dll is locked by Corporate Restructuring.'
+            });
+          });
+        }
+      });
+    }
+
+    function openRamenCoupon() {
+      WindowManager.create({
+        id: 'ramen-notepad',
+        title: 'Ramen_Coupon_Printout.txt - Notepad',
+        width: 430,
+        x: 240,
+        y: 110,
+        bodyHtml: `
+          <div class="notepad-menubar">
+            <span><u>F</u>ile</span><span><u>E</u>dit</span><span><u>S</u>earch</span><span><u>H</u>elp</span>
+          </div>
+          <div class="bevel-in">
+            <textarea class="notepad-textarea" readonly>==========================================
+   NORTH POLE CAFETERIA - VALUED ALUMNI
+==========================================
+
+   [ 10% OFF ONE (1) CUP INSTANT RAMEN ]
+
+   Valid on: Spicy Shrimp or Mystery Beef
+   Excludes: Boiling water, fork, flavor
+             packet, and holiday cheer.
+
+   Code: HO-HO-NO-SEVERANCE
+   Expires: 12/31/1995 (Printer low on ink)
+==========================================</textarea>
+          </div>
+        `
+      });
+    }
+
+    /* ==========================================================================
+       4B. SHOT 2 MINI-APPS & EASTER EGGS
+       ========================================================================== */
+    function openOutlookExpress() {
+      const emails = [
+        {
+          from: 'Jeff Bez-Elf (VP of Q4 Synergy)',
+          to: 'Nicholas Claus <nick@santainc.internal>',
+          subject: 'Going Forward...',
+          date: 'Dec 30',
+          unread: true,
+          body: '"Nick, we love the whole \'red suit\' heritage thing, really, we do. It\'s iconic. Unfortunately, the board feels chimneys aren\'t scalable. Please leave your beard trimmer at reception."'
+        },
+        {
+          from: 'Mrs. Santa <clara.claus@northpole.home>',
+          to: 'Nicholas Claus <nick@santainc.internal>',
+          subject: 'DO NOT FORGET THE TUPPERWARE',
+          date: 'Dec 30',
+          unread: true,
+          body: 'Nicky, if HR confiscates your desk, grab my good glass Tupperware from the breakroom fridge before security escorts you out. Also, I already listed the workshop elves on TaskRabbit. Love you, bring milk.'
+        },
+        {
+          from: 'The Grinch <ceo@whoville-capital.biz>',
+          to: 'Nicholas Claus <nick@santainc.internal>',
+          subject: 'Welcome to the club lol',
+          date: 'Dec 30',
+          unread: true,
+          body: 'Heard you finally got canned! My heart grew three sizes just reading the press release. If you need a side hustle, I\'m hiring a seasonal consultant for "reverse gift logistics." No dental, paid in roast beast.'
+        },
+        {
+          from: 'Rudolph (Tag #RN-01)',
+          to: 'Nicholas Claus <nick@santainc.internal>',
+          subject: 'I bit the HR van',
+          date: 'Dec 30',
+          unread: true,
+          body: 'Boss, they tried to put a barcode on my nose so I kicked the bumper off the North Pole Asset Recovery van and hid behind the snowblower. Meet me at the garage at 6. Bringing Dasher and a thermos of hot cocoa.'
+        },
+        {
+          from: 'Krampus <k.krampus@alpine-collections.eu>',
+          to: 'Nicholas Claus <nick@santainc.internal>',
+          subject: 'Re: LinkedIn Endorsement?',
+          date: 'Dec 29',
+          unread: true,
+          body: 'Nicholas — sorry to hear about the restructuring. Honestly, switching from coal to SaaS subscriptions ruined the craft. Let\'s grab a coffee in Bavaria and pitch VCs on "Artisanal Coal & Birch Switches."'
+        }
+      ];
+      let selectedIdx = 0;
+
+      WindowManager.create({
+        id: 'outlook-express',
+        title: 'Outlook Express - Inbox',
+        width: 520,
+        x: 160,
+        y: 50,
+        bodyHtml: `
+          <div class="bevel-in" style="margin-bottom:8px;height:132px;overflow:auto;">
+            <table class="taskmgr-table">
+              <thead>
+                <tr><th>From</th><th>Subject</th><th>Received</th></tr>
+              </thead>
+              <tbody id="outlook-tbody"></tbody>
+            </table>
+          </div>
+          <div id="outlook-preview" class="bevel-in" style="padding:10px;background:#FFFFFF;font-size:12px;line-height:1.5;min-height:135px;"></div>
+          <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:8px;">
+            <button type="button" class="win-btn" id="outlook-reply">Reply</button>
+          </div>
+        `,
+        statusHtml: `<div class="win-statusbar-cell" id="outlook-status"></div>`,
+        onMount: (el) => {
+          const tbody = el.querySelector('#outlook-tbody');
+          const preview = el.querySelector('#outlook-preview');
+          const statusEl = el.querySelector('#outlook-status');
+
+          const render = () => {
+            emails[selectedIdx].unread = false;
+            tbody.innerHTML = '';
+            emails.forEach((mail, idx) => {
+              const tr = document.createElement('tr');
+              if (idx === selectedIdx) tr.className = 'selected';
+              const wrap = (txt) => (mail.unread ? `<strong>${txt}</strong>` : txt);
+              tr.innerHTML = `<td>${wrap(mail.from)}</td><td>${wrap(mail.subject)}</td><td>${wrap(mail.date)}</td>`;
+              tr.addEventListener('click', () => {
+                RetroAudio.click();
+                selectedIdx = idx;
+                render();
+              });
+              tbody.appendChild(tr);
+            });
+
+            const active = emails[selectedIdx];
+            preview.innerHTML = `
+              <div style="border-bottom:1px solid #C0C0C0;padding-bottom:6px;margin-bottom:8px;font-size:11px;">
+                <strong>From:</strong> ${active.from.replace(/</g, '&lt;').replace(/>/g, '&gt;')}<br/>
+                <strong>To:</strong> ${active.to.replace(/</g, '&lt;').replace(/>/g, '&gt;')}<br/>
+                <strong>Subject:</strong> ${active.subject}
+              </div>
+              <p style="margin:0;">${active.body}</p>
+            `;
+
+            const unreadCount = emails.filter((m) => m.unread).length;
+            statusEl.textContent = `${emails.length} message(s), ${unreadCount} unread`;
+          };
+
+          el.querySelector('#outlook-reply').addEventListener('click', () => {
+            WindowManager.showDialog({
+              id: 'outlook-suspended',
+              title: 'Outlook Express',
+              iconHtml: ICONS.errorX,
+              sound: 'error',
+              message: 'Cannot send reply: Your corporate mailbox has been deactivated by HR.'
+            });
+          });
+
+          render();
+        }
+      });
+    }
+
+    function openTaskManager() {
+      const processes = [
+        { name: 'sleigh_engine.exe', status: 'NOT RESPONDING', cpu: '0% CPU', critical: false },
+        { name: 'ramen_hunger.dll', status: 'Running', cpu: '98% CPU', critical: false },
+        { name: 'corporate_greed.sys', status: 'SYSTEM CRITICAL', cpu: '2% CPU', critical: true }
+      ];
+      let selectedIdx = 2;
+
+      WindowManager.create({
+        id: 'task-manager',
+        title: 'Windows Task Manager',
+        width: 400,
+        x: 220,
+        y: 95,
+        bodyHtml: `
+          <div style="font-size:11px;margin-bottom:6px;">Active Processes (Ctrl+Alt+Del):</div>
+          <div class="bevel-in" style="height:135px;overflow:auto;">
+            <table class="taskmgr-table">
+              <thead>
+                <tr><th>Image Name</th><th>Status</th><th>CPU</th></tr>
+              </thead>
+              <tbody id="taskmgr-tbody"></tbody>
+            </table>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:8px;">
+            <button type="button" class="win-btn primary" id="end-task-btn">End Task</button>
+          </div>
+        `,
+        statusHtml: `<div class="win-statusbar-cell" id="taskmgr-status">Processes: 3</div>`,
+        onMount: (el) => {
+          const tbody = el.querySelector('#taskmgr-tbody');
+          const statusEl = el.querySelector('#taskmgr-status');
+
+          const renderRows = () => {
+            tbody.innerHTML = '';
+            processes.forEach((p, idx) => {
+              const tr = document.createElement('tr');
+              if (idx === selectedIdx) tr.className = 'selected';
+              tr.innerHTML = `<td>${p.name}</td><td>${p.status}</td><td>${p.cpu}</td>`;
+              tr.addEventListener('click', () => {
+                RetroAudio.click();
+                selectedIdx = idx;
+                renderRows();
+              });
+              tbody.appendChild(tr);
+            });
+            statusEl.textContent = `Processes: ${processes.length}`;
+          };
+
+          el.querySelector('#end-task-btn').addEventListener('click', () => {
+            const proc = processes[selectedIdx];
+            if (!proc) return;
+            if (proc.critical) {
+              WindowManager.showDialog({
+                id: 'taskmgr-denied',
+                title: 'Task Manager Warning',
+                iconHtml: ICONS.errorX,
+                sound: 'error',
+                message: 'Access Denied: corporate_greed.sys cannot be terminated without Board approval.'
+              });
+            } else {
+              RetroAudio.ding();
+              processes.splice(selectedIdx, 1);
+              selectedIdx = Math.max(0, selectedIdx - 1);
+              renderRows();
+            }
+          });
+
+          renderRows();
+        }
+      });
+    }
+
+    function openIndieToyDesigner() {
+      WindowManager.create({
+        id: 'toy-designer',
+        title: 'Indie Toy Designer - Untitled.bmp',
+        width: 316,
+        x: 260,
+        y: 70,
+        bodyHtml: `
+          <div style="font-size:11px;margin-bottom:6px;font-weight:bold;">
+            Prototype Budget: $0.50 — Draw your bootleg toy below.
+          </div>
+          <div class="bevel-in" style="width:284px;margin:0 auto 8px auto;">
+            <canvas id="toy-canvas" class="paint-canvas" width="280" height="180"></canvas>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <span style="font-size:11px;color:#333;">Tool: 2px Black Pixel Brush</span>
+            <button type="button" class="win-btn" id="toy-clear-btn">Clear</button>
+          </div>
+        `,
+        onMount: (el) => {
+          const canvas = el.querySelector('#toy-canvas');
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          let drawing = false;
+          let lastPos = null;
+
+          const getPos = (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+              x: Math.floor(clientX - rect.left),
+              y: Math.floor(clientY - rect.top)
+            };
+          };
+
+          const drawLine = (from, to) => {
+            ctx.strokeStyle = '#000000';
+            ctx.lineWidth = 2;
+            ctx.lineCap = 'square';
+            ctx.beginPath();
+            ctx.moveTo(from.x, from.y);
+            ctx.lineTo(to.x, to.y);
+            ctx.stroke();
+          };
+
+          const start = (e) => {
+            drawing = true;
+            lastPos = getPos(e);
+            drawLine(lastPos, lastPos);
+          };
+          const move = (e) => {
+            if (!drawing) return;
+            const pos = getPos(e);
+            drawLine(lastPos, pos);
+            lastPos = pos;
+          };
+          const stop = () => { drawing = false; lastPos = null; };
+
+          canvas.addEventListener('mousedown', start);
+          canvas.addEventListener('mousemove', move);
+          window.addEventListener('mouseup', stop);
+          canvas.addEventListener('touchstart', (e) => { e.preventDefault(); start(e); });
+          canvas.addEventListener('touchmove', (e) => { e.preventDefault(); move(e); });
+          canvas.addEventListener('touchend', stop);
+
+          el.querySelector('#toy-clear-btn').addEventListener('click', () => {
+            RetroAudio.click();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+          });
+        }
+      });
+    }
+
+    function openDebtSweeper() {
+      const MINE_COUNT = 5;
+      const VALUES = ['+$0.10', '+$0.25', '+$0.50', '+$1.00'];
+      let board = [];
+      let totalCash = 0;
+      let gameOver = false;
+
+      function buildBoard() {
+        board = Array.from({ length: 25 }, () => ({ mine: false, revealed: false, val: VALUES[Math.floor(Math.random() * VALUES.length)] }));
+        let placed = 0;
+        while (placed < MINE_COUNT) {
+          const idx = Math.floor(Math.random() * 25);
+          if (!board[idx].mine) {
+            board[idx].mine = true;
+            placed += 1;
+          }
+        }
+        totalCash = 0;
+        gameOver = false;
+      }
+
+      WindowManager.create({
+        id: 'debt-sweeper',
+        title: 'Debt Sweeper',
+        width: 260,
+        x: 310,
+        y: 120,
+        bodyHtml: `
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:11px;">
+            <span id="mines-cash">Loose Change: $0.00</span>
+            <button type="button" class="win-btn" id="mines-reset" style="min-width:60px;">Reset</button>
+          </div>
+          <div class="bevel-in" style="padding:6px;">
+            <div id="mines-grid" class="mines-grid"></div>
+          </div>
+          <div id="mines-msg" style="font-size:11px;margin-top:6px;min-height:16px;color:#800000;font-weight:bold;"></div>
+        `,
+        onMount: (el) => {
+          const gridEl = el.querySelector('#mines-grid');
+          const cashEl = el.querySelector('#mines-cash');
+          const msgEl = el.querySelector('#mines-msg');
+
+          const render = () => {
+            gridEl.innerHTML = '';
+            cashEl.textContent = `Loose Change: $${totalCash.toFixed(2)}`;
+            board.forEach((cell, idx) => {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'win-btn mine-cell';
+              if (cell.revealed) {
+                btn.classList.add('revealed');
+                if (cell.mine) {
+                  btn.classList.add('mine-hit');
+                  btn.textContent = 'VET!';
+                } else {
+                  btn.textContent = cell.val;
+                }
+              }
+              btn.addEventListener('click', () => {
+                if (gameOver || cell.revealed) return;
+                cell.revealed = true;
+                if (cell.mine) {
+                  gameOver = true;
+                  board.forEach((c) => { if (c.mine) c.revealed = true; });
+                  RetroAudio.error();
+                  msgEl.textContent = 'Unexpected Vet Bill for Blitzen! Game Over.';
+                  render();
+                } else {
+                  RetroAudio.ding();
+                  totalCash += parseFloat(cell.val.replace('+$', ''));
+                  render();
+                }
+              });
+              gridEl.appendChild(btn);
+            });
+          };
+
+          el.querySelector('#mines-reset').addEventListener('click', () => {
+            RetroAudio.click();
+            msgEl.textContent = '';
+            buildBoard();
+            render();
+          });
+
+          buildBoard();
+          render();
+        }
+      });
+    }
+
+    function triggerBsod() {
+      RetroAudio.error();
+      const bsod = document.getElementById('bsod-overlay');
+      const indie = document.getElementById('indie-overlay');
+      bsod.classList.add('open');
+      bsod.focus();
+
+      const launchIndie = () => {
+        window.removeEventListener('keydown', launchIndie);
+        bsod.removeEventListener('click', launchIndie);
+        bsod.classList.remove('open');
+        RetroAudio.ding();
+        indie.classList.add('open');
+      };
+
+      setTimeout(() => {
+        window.addEventListener('keydown', launchIndie, { once: true });
+        bsod.addEventListener('click', launchIndie, { once: true });
+      }, 150);
+    }
+
+    function openNaughtyNiceExcel() {
+      WindowManager.create({
+        id: 'naughty-nice-xls',
+        title: 'Microsoft Excel - Naughty_Nice_List.xls',
+        width: 500,
+        x: 185,
+        y: 65,
+        bodyHtml: `
+          <div class="excel-formulabar">
+            <span class="bevel-in" style="padding:2px 6px;background:#FFF;min-width:34px;text-align:center;">B2</span>
+            <span style="font-style:italic;font-weight:bold;">fx</span>
+            <input type="text" class="win-input" value='=PROFIT_MARGIN("Coal", Q4_SYNERGY)' readonly />
+            <button type="button" class="win-btn" id="xls-sort-naughty" style="min-width:98px;">Sort by Naughty</button>
+          </div>
+          <div class="bevel-in" style="height:170px;overflow:auto;">
+            <table class="excel-table">
+              <thead>
+                <tr><th></th><th>A (Lead Name)</th><th>B (Q4 Segment)</th><th>C (Gift Tier)</th><th>D (LTV)</th></tr>
+              </thead>
+              <tbody>
+                <tr><td class="excel-row-num">1</td><td>Timmy_Jenkins</td><td>CHURN RISK</td><td>Defective Nerf</td><td>-$14.99</td></tr>
+                <tr><td class="excel-row-num">2</td><td>Sarah_Miller</td><td>MARKETING LEAD</td><td>Upsell Plush</td><td>$49.00</td></tr>
+                <tr><td class="excel-row-num">3</td><td>Billy_Baxter</td><td>UPSELL TARGET</td><td>Coal SaaS Trial</td><td>$9.99/mo</td></tr>
+                <tr><td class="excel-row-num">4</td><td>Chloe_Chen</td><td>MONETIZATION TIER</td><td>Freemium Socks</td><td>$12.50</td></tr>
+                <tr><td class="excel-row-num">5</td><td>Kevin_McCallister</td><td>CHURN RISK</td><td>Home Security</td><td>$0.00</td></tr>
+              </tbody>
+            </table>
+          </div>
+        `,
+        statusHtml: `<div class="win-statusbar-cell">Ready — Sheet1: Q4_Monetization_Pipeline</div>`,
+        onMount: (el) => {
+          el.querySelector('#xls-sort-naughty').addEventListener('click', () => {
+            WindowManager.showDialog({
+              id: 'coal-futures-error',
+              title: 'Microsoft Excel',
+              iconHtml: ICONS.errorX,
+              sound: 'error',
+              message: 'Error: Coal futures are down 40%. Sorting disabled by Finance.'
+            });
+          });
+        }
+      });
+    }
+
+    let currentWallpaper = 'selfie';
+
+    function applyWallpaper(mode) {
+      currentWallpaper = mode;
+      const wpEl = document.getElementById('desktop-wallpaper');
+      if (mode === 'teal') {
+        wpEl.style.display = 'none';
+      } else if (mode === 'foreclosure') {
+        wpEl.style.display = 'flex';
+        wpEl.innerHTML = `
+          <div class="foreclosure-notice bevel-out">
+            <div style="font-size:15px;font-weight:bold;color:#CC0000;margin-bottom:6px;">WORKSHOP LEASE EXPIRED</div>
+            <div style="font-size:12px;color:#000;line-height:1.45;">
+              This North Pole workstation is property of <strong>North Pole Asset Recovery</strong>.<br/>
+              Please vacate the premises by 5:00 PM.
+            </div>
+          </div>
+        `;
+      } else {
+        // Restore original 1994 family selfie
+        if (!wpEl.dataset.selfieHtml) return;
+        wpEl.style.display = 'flex';
+        wpEl.innerHTML = wpEl.dataset.selfieHtml;
+      }
+    }
+
+    function openDisplayProperties() {
+      WindowManager.create({
+        id: 'display-props',
+        title: 'Display Properties',
+        width: 340,
+        x: Math.round((window.innerWidth - 340) / 2),
+        y: Math.round((window.innerHeight - 230) / 2),
+        minimizable: false,
+        bodyHtml: `
+          <div style="font-size:11px;font-weight:bold;margin-bottom:8px;">Select Desktop Wallpaper:</div>
+          <label class="checklist-item">
+            <input type="radio" name="wp-choice" value="selfie" ${currentWallpaper === 'selfie' ? 'checked' : ''} />
+            <span>1994 Family Selfie (SANTA_FAM_94.BMP)</span>
+          </label>
+          <label class="checklist-item">
+            <input type="radio" name="wp-choice" value="teal" ${currentWallpaper === 'teal' ? 'checked' : ''} />
+            <span>Classic Teal (#008080)</span>
+          </label>
+          <label class="checklist-item">
+            <input type="radio" name="wp-choice" value="foreclosure" ${currentWallpaper === 'foreclosure' ? 'checked' : ''} />
+            <span>Foreclosure Notice (NOTICE.BMP)</span>
+          </label>
+          <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:14px;">
+            <button type="button" class="win-btn primary" id="dp-ok">OK</button>
+            <button type="button" class="win-btn" id="dp-cancel">Cancel</button>
+          </div>
+        `,
+        onMount: (el) => {
+          let pending = currentWallpaper;
+          el.querySelectorAll('input[name="wp-choice"]').forEach((r) => {
+            r.addEventListener('change', (e) => {
+              RetroAudio.click();
+              pending = e.target.value;
+            });
+          });
+          el.querySelector('#dp-ok').addEventListener('click', () => {
+            RetroAudio.ding();
+            applyWallpaper(pending);
+            WindowManager.close('display-props');
+          });
+          el.querySelector('#dp-cancel').addEventListener('click', () => WindowManager.close('display-props'));
+        }
+      });
+    }
+
+    function openShutDownDialog() {
+      RetroAudio.click();
+      WindowManager.create({
+        id: 'shutdown-confirm',
+        title: 'Shut Down Windows',
+        width: 370,
+        x: Math.round((window.innerWidth - 370) / 2),
+        y: Math.round((window.innerHeight - 170) / 2),
+        minimizable: false,
+        bodyHtml: `
+          <div class="dialog-row">
+            <div style="flex-shrink:0;">${ICONS.warning}</div>
+            <div class="dialog-msg">Are you sure you want to shut down? Your severance will not be saved.</div>
+          </div>
+          <div style="display:flex;justify-content:center;gap:8px;">
+            <button type="button" class="win-btn primary" id="sd-ok">OK</button>
+            <button type="button" class="win-btn" id="sd-cancel">Cancel</button>
+          </div>
+        `,
+        onMount: (el) => {
+          el.querySelector('#sd-cancel').addEventListener('click', () => WindowManager.close('shutdown-confirm'));
+          el.querySelector('#sd-ok').addEventListener('click', () => {
+            RetroAudio.click();
+            WindowManager.close('shutdown-confirm');
+            document.getElementById('shutdown-overlay').classList.add('open');
+          });
+        }
+      });
+    }
+
+    /* ==========================================================================
+       5. EXTENSION REGISTRIES (Desktop Icons & Start Menu for Shot 2+)
+       ========================================================================== */
+    const DESKTOP_ICONS = [
+      { id: 'wizard', label: 'HR_Offboarding_Wizard.exe', icon: ICONS.wizard, action: openOffboardingWizard },
+      { id: 'sleigh', label: 'My Sleigh [DISCONNECTED]', icon: ICONS.sleigh, action: openMySleighError },
+      { id: 'recycle', label: 'Recycle Bin', icon: ICONS.recycle, action: openRecycleBin },
+      { id: 'ramen', label: 'Ramen_Coupon_Printout.txt', icon: ICONS.notepad, action: openRamenCoupon },
+      { id: 'outlook', label: 'Outlook Express (5 Unread)', icon: ICONS.outlook, action: openOutlookExpress },
+      { id: 'paint', label: 'Indie Toy Designer', icon: ICONS.paint, action: openIndieToyDesigner },
+      { id: 'mines', label: 'Debt Sweeper', icon: ICONS.mines, action: openDebtSweeper },
+      { id: 'excel', label: 'Naughty_Nice_List.xls', icon: ICONS.excel, action: openNaughtyNiceExcel }
+    ];
+
+    const START_MENU_ITEMS = [
+      { label: 'HR Offboarding Wizard', icon: ICONS.wizard, action: openOffboardingWizard },
+      { label: 'Outlook Express (5 Unread)', icon: ICONS.outlook, action: openOutlookExpress },
+      { label: 'Naughty_Nice_List.xls', icon: ICONS.excel, action: openNaughtyNiceExcel },
+      { label: 'Task Manager', icon: ICONS.taskmgr, action: openTaskManager },
+      { label: 'Indie Toy Designer', icon: ICONS.paint, action: openIndieToyDesigner },
+      { label: 'Debt Sweeper', icon: ICONS.mines, action: openDebtSweeper },
+      { label: 'My Sleigh [DISCONNECTED]', icon: ICONS.sleigh, action: openMySleighError },
+      { label: 'Recycle Bin', icon: ICONS.recycle, action: openRecycleBin },
+      { label: 'Ramen Coupon (Notepad)', icon: ICONS.notepad, action: openRamenCoupon },
+      { separator: true },
+      { label: 'Shut Down...', icon: ICONS.errorX, action: openShutDownDialog }
+    ];
+
+    /* ==========================================================================
+       6. BOOTSTRAP SHELL, LOGIN, START MENU & TRAY CLOCK
+       ========================================================================== */
+    function initDesktop() {
+      const container = document.getElementById('desktop-icons');
+      DESKTOP_ICONS.forEach((item) => {
+        const btn = document.createElement('div');
+        btn.className = 'desktop-icon';
+        btn.tabIndex = 0;
+        btn.innerHTML = `
+          <div class="icon-graphic">${item.icon}</div>
+          <div class="icon-label">${item.label}</div>
+        `;
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          document.querySelectorAll('.desktop-icon').forEach((el) => el.classList.remove('selected'));
+          btn.classList.add('selected');
+          RetroAudio.click();
+          item.action();
+        });
+        btn.addEventListener('dblclick', (e) => {
+          e.stopPropagation();
+          item.action();
+        });
+        btn.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') item.action();
+        });
+        container.appendChild(btn);
+      });
+
+      document.getElementById('desktop').addEventListener('click', (e) => {
+        if (e.target.id === 'desktop' || e.target.id === 'desktop-icons') {
+          document.querySelectorAll('.desktop-icon').forEach((el) => el.classList.remove('selected'));
+        }
+      });
+    }
+
+    function initStartMenu() {
+      document.getElementById('start-logo').innerHTML = ICONS.startFlag;
+      const startBtn = document.getElementById('start-btn');
+      const startMenu = document.getElementById('start-menu');
+      const list = document.getElementById('start-menu-items');
+
+      START_MENU_ITEMS.forEach((item) => {
+        if (item.separator) {
+          const sep = document.createElement('div');
+          sep.className = 'start-separator';
+          list.appendChild(sep);
+          return;
+        }
+        const row = document.createElement('div');
+        row.className = 'start-item';
+        row.innerHTML = `<span style="width:16px;height:16px;display:inline-flex;align-items:center;">${item.icon}</span><span>${item.label}</span>`;
+        row.addEventListener('click', () => {
+          RetroAudio.click();
+          startMenu.classList.remove('open');
+          startBtn.classList.remove('pressed');
+          startBtn.setAttribute('aria-expanded', 'false');
+          item.action();
+        });
+        list.appendChild(row);
+      });
+
+      startBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        RetroAudio.click();
+        const isOpen = startMenu.classList.toggle('open');
+        startBtn.classList.toggle('pressed', isOpen);
+        startBtn.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#start-menu') && !e.target.closest('#start-btn')) {
+          startMenu.classList.remove('open');
+          startBtn.classList.remove('pressed');
+          startBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
+
+    function initTray() {
+      const muteBtn = document.getElementById('mute-btn');
+      const clockEl = document.getElementById('tray-clock');
+
+      const renderMute = () => {
+        muteBtn.innerHTML = RetroAudio.isMuted() ? ICONS.speakerOff : ICONS.speakerOn;
+      };
+      renderMute();
+
+      muteBtn.addEventListener('click', () => {
+        RetroAudio.toggleMute();
+        renderMute();
+      });
+
+      const updateClock = () => {
+        const now = new Date();
+        const timeStr = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+        clockEl.textContent = `DEC 30  ${timeStr}`;
+      };
+      updateClock();
+      setInterval(updateClock, 1000);
+    }
+
+    function initLogin() {
+      document.getElementById('login-key-icon').innerHTML = ICONS.key;
+      const form = document.getElementById('login-form');
+      const statusEl = document.getElementById('login-status');
+      const overlay = document.getElementById('login-overlay');
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        RetroAudio.ding();
+        statusEl.textContent = 'Security budget was cut — access granted';
+        statusEl.style.color = '#006600';
+        statusEl.style.fontWeight = 'bold';
+        setTimeout(() => {
+          overlay.style.display = 'none';
+          openOffboardingWizard();
+        }, 750);
+      });
+    }
+
+    function initElfy() {
+      const tips = [
+        "It looks like you're losing your pension! Would you like help formatting your resume for Uber?",
+        'Pro tip: Soak instant noodles in cold tap water to save on the electricity bill!',
+        'Fun fact: Reindeer rent is due on the 1st!',
+        'Did you know? Selling your magic sleigh on Craigslist counts as "taxable severance"!',
+        'HR Reminder: Your beard is now considered intellectual property of Santa Inc.',
+        'Career Tip: Try listing "Global Supply Chain Logistics (1,700 yrs)" on LinkedIn!',
+        'Budget Hack: Milk and cookies left out by kids count as a business lunch if you take a receipt!',
+        'Synergy Alert: The North Pole Workshop is being converted into luxury elf co-living pods.'
+      ];
+      let tipIdx = 0;
+      const avatar = document.getElementById('elfy-avatar');
+      const bubble = document.getElementById('elfy-bubble');
+      const textEl = document.getElementById('elfy-text');
+      const closeBtn = document.getElementById('elfy-close');
+
+      avatar.innerHTML = ICONS.elfy;
+      const showTip = (idx) => {
+        tipIdx = idx % tips.length;
+        textEl.textContent = tips[tipIdx];
+        bubble.classList.remove('hidden');
+      };
+
+      showTip(0);
+      setInterval(() => {
+        if (!bubble.classList.contains('hidden')) {
+          showTip(tipIdx + 1);
+        }
+      }, 15000);
+
+      avatar.addEventListener('click', () => {
+        RetroAudio.click();
+        showTip(tipIdx + 1);
+      });
+
+      closeBtn.addEventListener('click', () => {
+        RetroAudio.click();
+        bubble.classList.add('hidden');
+      });
+    }
+
+    function initShortcutsAndOverlays() {
+      window.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey && e.altKey && e.key === 'Delete') || (e.ctrlKey && e.shiftKey && e.key === 'Escape')) {
+          e.preventDefault();
+          openTaskManager();
+        }
+      });
+
+      document.getElementById('indie-reboot-btn').addEventListener('click', () => {
+        RetroAudio.ding();
+        document.getElementById('indie-overlay').classList.remove('open');
+      });
+
+      document.getElementById('power-on-btn').addEventListener('click', () => {
+        RetroAudio.ding();
+        document.getElementById('shutdown-overlay').classList.remove('open');
+      });
+    }
+
+    function initDesktopContextMenu() {
+      const wpEl = document.getElementById('desktop-wallpaper');
+      wpEl.dataset.selfieHtml = wpEl.innerHTML;
+
+      const desktopEl = document.getElementById('desktop');
+      const ctxMenu = document.getElementById('desktop-context-menu');
+
+      desktopEl.addEventListener('contextmenu', (e) => {
+        if (e.target.closest('.win-window')) return;
+        e.preventDefault();
+        RetroAudio.click();
+        const maxX = window.innerWidth - 180;
+        const maxY = window.innerHeight - 140;
+        ctxMenu.style.left = `${Math.min(e.clientX, maxX)}px`;
+        ctxMenu.style.top = `${Math.min(e.clientY, maxY)}px`;
+        ctxMenu.classList.add('open');
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('#desktop-context-menu')) {
+          ctxMenu.classList.remove('open');
+        }
+      });
+
+      ctxMenu.querySelectorAll('[data-ctx]').forEach((item) => {
+        item.addEventListener('click', () => {
+          const action = item.dataset.ctx;
+          ctxMenu.classList.remove('open');
+          RetroAudio.click();
+          if (action === 'refresh') {
+            const icons = document.getElementById('desktop-icons');
+            icons.style.opacity = '0.35';
+            setTimeout(() => { icons.style.opacity = '1'; }, 120);
+          } else if (action === 'arrange') {
+            document.querySelectorAll('.desktop-icon').forEach((el) => el.classList.remove('selected'));
+          } else if (action === 'new-folder') {
+            WindowManager.showDialog({
+              id: 'new-folder-denied',
+              title: 'Error Creating Folder',
+              iconHtml: ICONS.errorX,
+              sound: 'error',
+              message: 'Permission Denied: You no longer have write access to the North Pole.'
+            });
+          } else if (action === 'properties') {
+            openDisplayProperties();
+          }
+        });
+      });
+    }
+
+    // Boot
+    initDesktop();
+    initStartMenu();
+    initTray();
+    initLogin();
+    initElfy();
+    initShortcutsAndOverlays();
+    initDesktopContextMenu();
+  </script>
+</body>
+</html>
